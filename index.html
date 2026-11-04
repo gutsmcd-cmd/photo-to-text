@@ -4,14 +4,15 @@
 <meta name="theme-color" content="#7d8f78" />
 <link rel="icon" href="./icon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-<title>写真から文字 / Photo to Text</title>  <script type="module" crossorigin src="./assets/index-Smnp03wt.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DMu4fPfj.css">
+<title>写真から文字 / Photo to Text</title>  <script type="module" crossorigin src="./assets/index-D8d3iAAa.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BBsu4O9G.css">
 <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
 <body>
 <header class="top"><h1 data-t="app"></h1>
   <div class="switches"><button id="big" class="chip" aria-pressed="false" data-t="big"></button><button id="lang" class="chip">English</button><button id="openSet" class="chip" data-t="set"></button></div></header>
 <main>
   <p class="lead" data-t="lead"></p>
+  <p class="badge" data-t="offl"></p>
   <div class="row">
     <label class="btn primary"><span data-t="take"></span><input id="cam" type="file" accept="image/*" capture="environment" hidden></label>
     <label class="btn"><span data-t="pick"></span><input id="pick" type="file" accept="image/*" hidden></label>
@@ -22,8 +23,9 @@
     <div class="row"><button class="btn" id="rotL">⟲</button><button class="btn" id="rotR">⟳</button><button class="btn" id="reset" data-t="reset"></button></div>
     <div class="row modes">
       <span data-t="mode"></span>
-      <button class="chip m" data-m="ai" aria-pressed="false" data-t="mAi"></button>
       <button class="chip m" data-m="ocr" aria-pressed="true" data-t="mOcr"></button>
+      <button class="chip m" data-m="hand" aria-pressed="false" data-t="mHand"></button>
+      <button class="chip m" data-m="ai" aria-pressed="false" data-t="mAi"></button>
     </div>
     <button class="btn primary wide" id="read" data-t="read"></button>
     <div id="status" class="small"></div>
