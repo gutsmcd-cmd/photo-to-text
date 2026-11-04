@@ -135,7 +135,7 @@ $('testK').onclick = async () => { const k = kin.value.trim(); if (!k) { kst.tex
 async function readOcr(c: HTMLCanvasElement): Promise<string> {
   const { createWorker } = await import('tesseract.js')
   const base = new URL('./tess/', location.href).href
-  const w = await createWorker(['jpn', 'eng'], 1, { workerPath: base + 'worker.min.js', corePath: base + 'core/', langPath: base + 'lang', workerBlobURL: false, logger: (m: { status: string; progress: number }) => { $('status').textContent = `${t('loading')} ${Math.round(m.progress * 100)}%` } })
+  const w = await createWorker(['jpn', 'eng'], 1, { workerPath: base + 'worker.min.js', corePath: base + 'core/', langPath: base + 'lang', gzip: location.host !== 'appassets.androidplatform.net', workerBlobURL: false, logger: (m: { status: string; progress: number }) => { $('status').textContent = `${t('loading')} ${Math.round(m.progress * 100)}%` } })
   const { data } = await w.recognize(c); await w.terminate()
   return data.text.split('\n').map((l) => l.replace(/(?<=[\u3000-\u9fff\uff00-\uffef])\s+(?=[\u3000-\u9fff\uff00-\uffef])/g, '').trimEnd()).join('\n').trim()
 }
