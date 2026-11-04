@@ -25,3 +25,4 @@ dialog#settings{border:none;border-radius:18px;max-width:34em;width:92vw;padding
 dialog#settings::backdrop{background:rgba(40,35,35,.45)}
 dialog#settings label{display:block;margin:.6em 0}
 dialog#settings select{font-size:1em;padding:.3em}
+.badge{background:#9DAE98;color:#1f2a1d;border-radius:.6em;padding:.4em .7em;font-size:.95em;display:inline-block}

@@ -1,7 +1,10 @@
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+const MB = process.env.OFFLINE_MB || '100'
 export default defineConfig({
   base: './',
+  define: { __OFFLINE_MB__: JSON.stringify(MB) },
+  build: { chunkSizeWarningLimit: 4000 },
   plugins: [VitePWA({
     registerType: 'autoUpdate',
     includeAssets: ['icon.svg', 'icons/*.png'],
@@ -18,10 +21,10 @@ export default defineConfig({
       ],
     },
     workbox: {
-      globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+      globPatterns: ['**/*.{js,mjs,css,html,svg,png,webmanifest,wasm,onnx,gz,json}'],
+      globIgnores: ['assets/*.wasm'],
+      maximumFileSizeToCacheInBytes: 60 * 1024 * 1024,
       navigateFallback: 'index.html', cleanupOutdatedCaches: true,
-      runtimeCaching: [{ urlPattern: /^https:\/\/(cdn\.jsdelivr\.net|tessdata\.projectnaptha\.com)\//, handler: 'CacheFirst',
-        options: { cacheName: 'ocr', expiration: { maxEntries: 30 }, cacheableResponse: { statuses: [0, 200] } } }],
     },
   })],
 })

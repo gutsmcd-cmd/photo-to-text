@@ -10,6 +10,7 @@
   <div class="switches"><button id="big" class="chip" aria-pressed="false" data-t="big"></button><button id="lang" class="chip">English</button><button id="openSet" class="chip" data-t="set"></button></div></header>
 <main>
   <p class="lead" data-t="lead"></p>
+  <p class="badge" data-t="offl"></p>
   <div class="row">
     <label class="btn primary"><span data-t="take"></span><input id="cam" type="file" accept="image/*" capture="environment" hidden></label>
     <label class="btn"><span data-t="pick"></span><input id="pick" type="file" accept="image/*" hidden></label>
@@ -20,8 +21,9 @@
     <div class="row"><button class="btn" id="rotL">⟲</button><button class="btn" id="rotR">⟳</button><button class="btn" id="reset" data-t="reset"></button></div>
     <div class="row modes">
       <span data-t="mode"></span>
-      <button class="chip m" data-m="ai" aria-pressed="false" data-t="mAi"></button>
       <button class="chip m" data-m="ocr" aria-pressed="true" data-t="mOcr"></button>
+      <button class="chip m" data-m="hand" aria-pressed="false" data-t="mHand"></button>
+      <button class="chip m" data-m="ai" aria-pressed="false" data-t="mAi"></button>
     </div>
     <button class="btn primary wide" id="read" data-t="read"></button>
     <div id="status" class="small"></div>
