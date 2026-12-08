@@ -1,0 +1,131 @@
+{
+ "version": "947e54f154e3",
+ "total": 73094326,
+ "files": [
+  {
+   "key": "tess/eng.traineddata.gz",
+   "size": 2952873,
+   "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91",
+   "parts": [
+    {
+     "url": "tess/eng.traineddata.gz",
+     "size": 2952873,
+     "sha256": "45b4cb346724ac1774f1c36f42f182b887bcdb28ebe63e6fff90ac41f3fcff91"
+    }
+   ]
+  },
+  {
+   "key": "tess/jpn.traineddata.gz",
+   "size": 2030256,
+   "sha256": "2b63ebfbf1484de4a08ce53b29ef98a1c17658a93cbd38acb665d7d316d0be88",
+   "parts": [
+    {
+     "url": "tess/jpn.traineddata.gz",
+     "size": 2030256,
+     "sha256": "2b63ebfbf1484de4a08ce53b29ef98a1c17658a93cbd38acb665d7d316d0be88"
+    }
+   ]
+  },
+  {
+   "key": "Xenova/trocr-small-handwritten/config.json",
+   "size": 4515,
+   "sha256": "ab388d889bdead2a554fc77ae4899caabdb279318e660b457afd29394e8ee43d",
+   "parts": [
+    {
+     "url": "Xenova/trocr-small-handwritten/config.json",
+     "size": 4515,
+     "sha256": "ab388d889bdead2a554fc77ae4899caabdb279318e660b457afd29394e8ee43d"
+    }
+   ]
+  },
+  {
+   "key": "Xenova/trocr-small-handwritten/generation_config.json",
+   "size": 185,
+   "sha256": "cce308da91e0d656e07404c70d4b9c9f5839d426f679eff6fda6dcc0e727e3b6",
+   "parts": [
+    {
+     "url": "Xenova/trocr-small-handwritten/generation_config.json",
+     "size": 185,
+     "sha256": "cce308da91e0d656e07404c70d4b9c9f5839d426f679eff6fda6dcc0e727e3b6"
+    }
+   ]
+  },
+  {
+   "key": "Xenova/trocr-small-handwritten/preprocessor_config.json",
+   "size": 465,
+   "sha256": "70da3434c33eedb3b56caf4067851741dfeed02f67576dcc3c6407c2533bfaf0",
+   "parts": [
+    {
+     "url": "Xenova/trocr-small-handwritten/preprocessor_config.json",
+     "size": 465,
+     "sha256": "70da3434c33eedb3b56caf4067851741dfeed02f67576dcc3c6407c2533bfaf0"
+    }
+   ]
+  },
+  {
+   "key": "Xenova/trocr-small-handwritten/special_tokens_map.json",
+   "size": 279,
+   "sha256": "d5469a60db23249c7f8945013d78df30b44b6bf686c6bb4740f4223f77b1b535",
+   "parts": [
+    {
+     "url": "Xenova/trocr-small-handwritten/special_tokens_map.json",
+     "size": 279,
+     "sha256": "d5469a60db23249c7f8945013d78df30b44b6bf686c6bb4740f4223f77b1b535"
+    }
+   ]
+  },
+  {
+   "key": "Xenova/trocr-small-handwritten/tokenizer.json",
+   "size": 4494727,
+   "sha256": "68bcb5468c854362a615f3d2ff6a5e4091a85f4c8198993ed9a30afe0b143737",
+   "parts": [
+    {
+     "url": "Xenova/trocr-small-handwritten/tokenizer.json",
+     "size": 4494727,
+     "sha256": "68bcb5468c854362a615f3d2ff6a5e4091a85f4c8198993ed9a30afe0b143737"
+    }
+   ]
+  },
+  {
+   "key": "Xenova/trocr-small-handwritten/tokenizer_config.json",
+   "size": 471,
+   "sha256": "ce50304582ca15b925982e96dfe56548ddbaba89b584e73176d6bb3a5a0b4713",
+   "parts": [
+    {
+     "url": "Xenova/trocr-small-handwritten/tokenizer_config.json",
+     "size": 471,
+     "sha256": "ce50304582ca15b925982e96dfe56548ddbaba89b584e73176d6bb3a5a0b4713"
+    }
+   ]
+  },
+  {
+   "key": "Xenova/trocr-small-handwritten/onnx/decoder_model_merged_quantized.onnx",
+   "size": 40527613,
+   "sha256": "51076aa396ab5939c4668db9de901ad51765094b4c05c4c8c1f8ae2012ba1e08",
+   "parts": [
+    {
+     "url": "Xenova/trocr-small-handwritten/onnx/decoder_model_merged_quantized.onnx.part00",
+     "size": 24000000,
+     "sha256": "ffdcf3ff50dcd3a9acb67c6d034073679c6c5a3866641449dd07b74205983348"
+    },
+    {
+     "url": "Xenova/trocr-small-handwritten/onnx/decoder_model_merged_quantized.onnx.part01",
+     "size": 16527613,
+     "sha256": "71c60d7b961d0f4ae303d1173364864a9a786d4975567e66acdb5ed9c651ec41"
+    }
+   ]
+  },
+  {
+   "key": "Xenova/trocr-small-handwritten/onnx/encoder_model_quantized.onnx",
+   "size": 23082942,
+   "sha256": "2f29edbd925f8a49c9c7d1349895f960cf09d2efdc76fe23f957048d476e0d03",
+   "parts": [
+    {
+     "url": "Xenova/trocr-small-handwritten/onnx/encoder_model_quantized.onnx",
+     "size": 23082942,
+     "sha256": "2f29edbd925f8a49c9c7d1349895f960cf09d2efdc76fe23f957048d476e0d03"
+    }
+   ]
+  }
+ ]
+}
