@@ -1,5 +1,5 @@
 import { modelCard, CARD_CSS } from './modelui'
-import { MODELS_BASE, BUNDLED, transformersCache } from './modelstore'
+import { MODELS_BASE, transformersCache } from './modelstore'
 import './style.css'
 type Lang = 'ja' | 'en'
 const T = {
@@ -141,7 +141,7 @@ async function readOcr(c: HTMLCanvasElement): Promise<string> {
   const { createWorker } = await import('tesseract.js')
   if (!(await card.ready()) && !navigator.onLine) throw new Error(t('needDl'))
   const base = new URL('./tess/', location.href).href
-  const w = await createWorker(['jpn', 'eng'], 1, { workerPath: base + 'worker.min.js', corePath: base + 'core/', langPath: MODELS_BASE + 'tess', gzip: !BUNDLED, cacheMethod: 'none', workerBlobURL: false, logger: (m: { status: string; progress: number }) => { $('status').textContent = `${t('loading')} ${Math.round(m.progress * 100)}%` } })
+  const w = await createWorker(['jpn', 'eng'], 1, { workerPath: base + 'worker.min.js', corePath: base + 'core/', langPath: MODELS_BASE + 'tess', gzip: location.hostname !== 'appassets.androidplatform.net', cacheMethod: 'none', workerBlobURL: false, logger: (m: { status: string; progress: number }) => { $('status').textContent = `${t('loading')} ${Math.round(m.progress * 100)}%` } })
   const { data } = await w.recognize(c); await w.terminate()
   return data.text.split('\n').map((l) => l.replace(/(?<=[\u3000-\u9fff\uff00-\uffef])\s+(?=[\u3000-\u9fff\uff00-\uffef])/g, '').trimEnd()).join('\n').trim()
 }
