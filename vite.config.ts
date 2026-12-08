@@ -9,9 +9,9 @@ export default defineConfig({
     registerType: 'autoUpdate',
     includeAssets: ['icon.svg', 'icons/*.png'],
     manifest: {
-      id: '/photo-to-text/', name: '写真から文字', short_name: '写真から文字',
-      description: '写真の文字を読み取ります。Photo to Text: turn a photo of notes into text.',
-      lang: 'ja', start_url: './', scope: './', display: 'standalone', orientation: 'portrait',
+      id: '/photo-to-text/', name: 'Photo to Text', short_name: 'Photo to Text',
+      description: 'Photo to Text: turn a photo of notes into text.',
+      lang: 'en', start_url: './', scope: './', display: 'standalone', orientation: 'portrait',
       background_color: '#f4f0ec', theme_color: '#7d8f78',
       icons: [
         { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },

@@ -23,7 +23,7 @@ const T = {
     note: 'Your key stays only on this device and is sent, with the photo, only to Google (or Pollinations) when you use the AI reader. Use “Printed” or “Handwriting” for private photos (they never leave your device).' },
 }
 const $ = <E extends HTMLElement>(id: string) => document.getElementById(id) as E
-let lang: Lang = (localStorage.getItem('p2t-lang') as Lang) || 'ja'
+let lang: Lang = (localStorage.getItem('p2t-lang') as Lang) || 'en'
 const t = (k: keyof typeof T.ja) => T[lang][k]
 function applyLang() {
   document.documentElement.lang = lang
