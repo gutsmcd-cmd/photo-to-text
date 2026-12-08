@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
-const MB = process.env.OFFLINE_MB || '100'
+const MB = process.env.OFFLINE_MB || '73'
 export default defineConfig({
   base: './',
   define: { __OFFLINE_MB__: JSON.stringify(MB) },
@@ -10,7 +10,7 @@ export default defineConfig({
     includeAssets: ['icon.svg', 'icons/*.png'],
     manifest: {
       id: '/photo-to-text/', name: 'Photo to Text', short_name: 'Photo to Text',
-      description: 'Photo to Text: turn a photo of notes into text.',
+      description: "Turn a photo of notes into text, offline. 写真のメモを文字に。オフラインでも使えます。",
       lang: 'en', start_url: './', scope: './', display: 'standalone', orientation: 'portrait',
       background_color: '#f4f0ec', theme_color: '#7d8f78',
       icons: [
@@ -21,9 +21,10 @@ export default defineConfig({
       ],
     },
     workbox: {
-      globPatterns: ['**/*.{js,mjs,css,html,svg,png,webmanifest,wasm,onnx,gz,json}'],
-      globIgnores: ['assets/*.wasm'],
-      maximumFileSizeToCacheInBytes: 60 * 1024 * 1024,
+      globPatterns: ['**/*.{js,mjs,css,html,svg,png,webmanifest,woff2,wasm}'],
+        globIgnores: ['models/**', 'assets/*.wasm'],
+      runtimeCaching: [{ urlPattern: ({ url }) => url.pathname.includes('/models/tess/'), handler: 'CacheFirst', options: { cacheName: 'ai-models-v2', cacheableResponse: { statuses: [200] } } }],
+      maximumFileSizeToCacheInBytes: 40 * 1024 * 1024,
       navigateFallback: 'index.html', cleanupOutdatedCaches: true,
     },
   })],

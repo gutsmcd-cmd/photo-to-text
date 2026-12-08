@@ -1,0 +1,55 @@
+{
+ "partMB": 24,
+ "files": [
+  {
+   "repo": "tess",
+   "path": "eng.traineddata.gz",
+   "local": "models-src/tess/eng.traineddata.gz"
+  },
+  {
+   "repo": "tess",
+   "path": "jpn.traineddata.gz",
+   "local": "models-src/tess/jpn.traineddata.gz"
+  },
+  {
+   "repo": "Xenova/trocr-small-handwritten",
+   "path": "config.json",
+   "local": "models-src/Xenova/trocr-small-handwritten/config.json"
+  },
+  {
+   "repo": "Xenova/trocr-small-handwritten",
+   "path": "generation_config.json",
+   "local": "models-src/Xenova/trocr-small-handwritten/generation_config.json"
+  },
+  {
+   "repo": "Xenova/trocr-small-handwritten",
+   "path": "preprocessor_config.json",
+   "local": "models-src/Xenova/trocr-small-handwritten/preprocessor_config.json"
+  },
+  {
+   "repo": "Xenova/trocr-small-handwritten",
+   "path": "special_tokens_map.json",
+   "local": "models-src/Xenova/trocr-small-handwritten/special_tokens_map.json"
+  },
+  {
+   "repo": "Xenova/trocr-small-handwritten",
+   "path": "tokenizer.json",
+   "local": "models-src/Xenova/trocr-small-handwritten/tokenizer.json"
+  },
+  {
+   "repo": "Xenova/trocr-small-handwritten",
+   "path": "tokenizer_config.json",
+   "local": "models-src/Xenova/trocr-small-handwritten/tokenizer_config.json"
+  },
+  {
+   "repo": "Xenova/trocr-small-handwritten",
+   "path": "onnx/decoder_model_merged_quantized.onnx",
+   "local": "models-src/Xenova/trocr-small-handwritten/onnx/decoder_model_merged_quantized.onnx"
+  },
+  {
+   "repo": "Xenova/trocr-small-handwritten",
+   "path": "onnx/encoder_model_quantized.onnx",
+   "local": "models-src/Xenova/trocr-small-handwritten/onnx/encoder_model_quantized.onnx"
+  }
+ ]
+}

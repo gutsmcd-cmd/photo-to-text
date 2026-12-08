@@ -1,3 +1,5 @@
+import { modelCard, CARD_CSS } from './modelui'
+import { MODELS_BASE, BUNDLED, transformersCache } from './modelstore'
 import './style.css'
 type Lang = 'ja' | 'en'
 const T = {
@@ -5,7 +7,7 @@ const T = {
     cropHint: '指でなぞると、読みたい所だけを切り取れます。', reset: '元にもどす', mode: '読み方：', mAi: 'Gemini（キー・ネット）', mOcr: '活字（ネットなし）', mHand: '手書き（ネットなし・英語）',
     read: '文字を読む', copy: 'コピー', share: '共有', save: '.txt で保存', copied: 'コピーしました', loading: '読んでいます…',
     aiFail: 'AIがうまくいかなかったので、ネットなしの「活字」で読みました（手書きは苦手です）。', done: 'できました。まちがいは直せます。',
-    usedAi: '読んだ方法：AI（{p}）。まちがいは直せます。', usedOcr: '読んだ方法：活字（ネットなし）。まちがいは直せます。', usedHand: '読んだ方法：手書きAI（ネットなし・{n}行）。まちがいは直せます。', prep: '手書きAIを準備中…', lineN: '{i}/{n} 行目を読んでいます…', offl: 'オフラインAI入り（約{mb} MB）。手書きは英語が中心です。日本語の手書きは ⚙ 設定の Gemini キー（任意）で読めます。', noKey: 'AIキーがないので、「活字」で読みました。⚙ 設定でキーを入れると手書きも読めます。',
+    usedAi: '読んだ方法：AI（{p}）。まちがいは直せます。', usedOcr: '読んだ方法：活字（ネットなし）。まちがいは直せます。', usedHand: '読んだ方法：手書きAI（ネットなし・{n}行）。まちがいは直せます。', prep: '手書きAIを準備中…', needDl: '先に上の「オフラインAI」をダウンロードしてください（ネット接続が必要です）。', lineN: '{i}/{n} 行目を読んでいます…', offl: 'オフラインAI（{mb} MB、初回のみダウンロード）。手書きは英語が中心です。日本語の手書きは ⚙ 設定の Gemini キー（任意）で読めます。', noKey: 'AIキーがないので、「活字」で読みました。⚙ 設定でキーを入れると手書きも読めます。',
     set: '⚙ 設定', setT: 'AIキーの設定', prov: 'AIサービス：', keyL: 'キー（この端末にだけ保存）', saveK: '保存', testK: 'キーを試す', rmK: 'キーを消す',
     saved: '保存しました。', removed: 'キーを消しました。', testing: '確認中…', ok: 'キーは使えます ✅', bad: 'キーが使えません：', none: 'まだキーがありません。',
     howT: '無料の Gemini キーのとり方', close: '閉じる',
@@ -15,7 +17,7 @@ const T = {
     cropHint: 'Drag a box with your finger to read only part of the photo.', reset: 'Reset', mode: 'Reader:', mAi: 'Gemini (key, online)', mOcr: 'Printed (offline)', mHand: 'Handwriting (offline, English)',
     read: 'Read text', copy: 'Copy', share: 'Share', save: 'Save .txt', copied: 'Copied', loading: 'Reading…',
     aiFail: 'The AI didn’t work, so I read it with the offline “Printed” reader (it is weak on handwriting).', done: 'Done. You can fix any mistakes.',
-    usedAi: 'Read with: AI ({p}). You can fix any mistakes.', usedOcr: 'Read with: Printed (offline). You can fix any mistakes.', usedHand: 'Read with: Handwriting AI (offline, {n} lines). You can fix any mistakes.', prep: 'Getting the handwriting AI ready…', lineN: 'Reading line {i} of {n}…', offl: 'Includes offline AI (~{mb} MB). Handwriting reading is English-focused. For Japanese handwriting, add an optional Gemini key in ⚙ Settings.', noKey: 'No AI key yet, so I used the “Printed” reader. Add a key in ⚙ Settings to read handwriting.',
+    usedAi: 'Read with: AI ({p}). You can fix any mistakes.', usedOcr: 'Read with: Printed (offline). You can fix any mistakes.', usedHand: 'Read with: Handwriting AI (offline, {n} lines). You can fix any mistakes.', prep: 'Getting the handwriting AI ready…', needDl: 'Download the offline AI above first (needs internet once).', lineN: 'Reading line {i} of {n}…', offl: 'Offline AI ({mb} MB, one-time download). Handwriting reading is English-focused. For Japanese handwriting, add an optional Gemini key in ⚙ Settings.', noKey: 'No AI key yet, so I used the “Printed” reader. Add a key in ⚙ Settings to read handwriting.',
     set: '⚙ Settings', setT: 'AI key settings', prov: 'AI service:', keyL: 'Key (saved only on this device)', saveK: 'Save', testK: 'Test key', rmK: 'Remove key',
     saved: 'Saved.', removed: 'Key removed.', testing: 'Checking…', ok: 'The key works ✅', bad: 'The key didn’t work: ', none: 'No key saved yet.',
     howT: 'How to get a free Gemini key', close: 'Close',
@@ -24,13 +26,16 @@ const T = {
 }
 const $ = <E extends HTMLElement>(id: string) => document.getElementById(id) as E
 let lang: Lang = (localStorage.getItem('p2t-lang') as Lang) || 'en'
+document.head.append(Object.assign(document.createElement('style'), { textContent: CARD_CSS }))
+const card = modelCard(() => lang)
+document.getElementById('aicard')!.append(card.el)
 const t = (k: keyof typeof T.ja) => T[lang][k]
 function applyLang() {
   document.documentElement.lang = lang
   document.querySelectorAll<HTMLElement>('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t as keyof typeof T.ja).replace('{mb}', __OFFLINE_MB__)))
   $('lang').textContent = lang === 'ja' ? 'English' : '日本語'; document.title = t('app')
 }
-$('lang').onclick = () => { lang = lang === 'ja' ? 'en' : 'ja'; localStorage.setItem('p2t-lang', lang); applyLang() }
+$('lang').onclick = () => { lang = lang === 'ja' ? 'en' : 'ja'; localStorage.setItem('p2t-lang', lang); applyLang(); card.refresh() }
 const big = $('big')
 if (localStorage.getItem('p2t-big') === '1') { document.documentElement.classList.add('big'); big.setAttribute('aria-pressed', 'true') }
 big.onclick = () => { const on = document.documentElement.classList.toggle('big'); big.setAttribute('aria-pressed', String(on)); localStorage.setItem('p2t-big', on ? '1' : '0') }
@@ -134,8 +139,9 @@ $('testK').onclick = async () => { const k = kin.value.trim(); if (!k) { kst.tex
   kst.textContent = t('testing'); try { await testKey(sel.value as Prov, k); kst.textContent = t('ok') } catch (e) { kst.textContent = t('bad') + (e as Error).message } }
 async function readOcr(c: HTMLCanvasElement): Promise<string> {
   const { createWorker } = await import('tesseract.js')
+  if (!(await card.ready()) && !navigator.onLine) throw new Error(t('needDl'))
   const base = new URL('./tess/', location.href).href
-  const w = await createWorker(['jpn', 'eng'], 1, { workerPath: base + 'worker.min.js', corePath: base + 'core/', langPath: base + 'lang', gzip: location.host !== 'appassets.androidplatform.net', workerBlobURL: false, logger: (m: { status: string; progress: number }) => { $('status').textContent = `${t('loading')} ${Math.round(m.progress * 100)}%` } })
+  const w = await createWorker(['jpn', 'eng'], 1, { workerPath: base + 'worker.min.js', corePath: base + 'core/', langPath: MODELS_BASE + 'tess', gzip: !BUNDLED, cacheMethod: 'none', workerBlobURL: false, logger: (m: { status: string; progress: number }) => { $('status').textContent = `${t('loading')} ${Math.round(m.progress * 100)}%` } })
   const { data } = await w.recognize(c); await w.terminate()
   return data.text.split('\n').map((l) => l.replace(/(?<=[\u3000-\u9fff\uff00-\uffef])\s+(?=[\u3000-\u9fff\uff00-\uffef])/g, '').trimEnd()).join('\n').trim()
 }
@@ -168,9 +174,11 @@ let hw: any = null
 async function readHand(c: HTMLCanvasElement): Promise<{ text: string; n: number }> {
   const st = $('status')
   if (!hw) {
+    if (!(await card.ready())) await card.get()
     st.textContent = t('prep')
     const tr = await import('@huggingface/transformers')
-    tr.env.allowRemoteModels = false; tr.env.allowLocalModels = true; tr.env.localModelPath = new URL('./models/', location.href).href
+    tr.env.allowRemoteModels = false; tr.env.allowLocalModels = true; tr.env.localModelPath = MODELS_BASE
+    tr.env.useBrowserCache = false; tr.env.useCustomCache = true; tr.env.customCache = transformersCache() as never
     ;(tr.env.backends.onnx as any).wasm.wasmPaths = new URL('./ort/', location.href).href
     hw = await tr.pipeline('image-to-text', 'Xenova/trocr-small-handwritten', { dtype: 'q8', device: 'wasm',
       progress_callback: (p: any) => { if (p.status === 'progress') st.textContent = `${t('prep')} ${Math.round(p.progress)}%` } })
